@@ -152,6 +152,7 @@ const state = {
   minCitations: 0,
   cleanSources: false,
   strictEvidence: false,
+  evidenceTypeFilter: "all",
   dataSource: "local",
   lastTopic: "",
   synthesis: null,
@@ -197,6 +198,7 @@ const els = {
   stats: document.querySelector("#stats"),
   researchForm: document.querySelector("#researchForm"),
   topicInput: document.querySelector("#topicInput"),
+  evidenceTypeFilter: document.querySelector("#evidenceTypeFilter"),
   sourceSelect: document.querySelector("#sourceSelect"),
   fromYearInput: document.querySelector("#fromYearInput"),
   resultLimit: document.querySelector("#resultLimit"),
@@ -768,6 +770,8 @@ function loadDefaultLibrary() {
   els.searchInput.value = "";
   state.query = "";
   state.category = "all";
+  state.evidenceTypeFilter = "all";
+  els.evidenceTypeFilter.value = "all";
   syncActiveLibraryChip("all");
   state.papers = scientificLibraryCards.map(normalizeCuratedCard);
   state.preserveLibraryOrder = true;
@@ -778,6 +782,20 @@ function loadDefaultLibrary() {
   resetYearOptions();
   render();
   setStatus(`Biblioteca científica DOD pronta com ${state.papers.length} cards curados e rastreáveis.`);
+}
+
+function updateCurationSummary() {
+  const count = scientificLibraryCards.length;
+  document.querySelectorAll("[data-curation-total]").forEach((node) => {
+    node.textContent = String(count);
+  });
+  const counts = scientificLibraryCards.reduce((result, card) => {
+    result[card.category] = (result[card.category] || 0) + 1;
+    return result;
+  }, {});
+  document.querySelectorAll("[data-curation-category]").forEach((node) => {
+    node.textContent = String(counts[node.dataset.curationCategory] || 0);
+  });
 }
 
 function clearCardsForSearch() {
@@ -811,6 +829,13 @@ function setupEvents() {
     state.category = "all";
     syncActiveLibraryChip("all");
     await searchScientific();
+  });
+
+  els.evidenceTypeFilter.addEventListener("change", (event) => {
+    state.evidenceTypeFilter = event.target.value;
+    render();
+    const label = event.target.selectedOptions[0]?.textContent || "Todos os desenhos";
+    setStatus(`${getFilteredPapers().length} referências no filtro ${label}.`);
   });
 
   els.copyStrategyButton.addEventListener("click", () => copySearchStrategy());
@@ -869,6 +894,16 @@ function setupEvents() {
       render();
       const label = button.textContent.trim();
       setStatus(`${getFilteredPapers().length} cards na categoria ${label}.`);
+    });
+  });
+
+  document.querySelectorAll("[data-search-term]").forEach((button) => {
+    button.addEventListener("click", async () => {
+      els.topicInput.value = button.dataset.searchTerm || button.textContent.replace(/^MeSH:\s*/i, "").trim();
+      state.category = "all";
+      syncActiveLibraryChip("all");
+      await searchScientific();
+      els.cards.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   });
 
@@ -1037,7 +1072,8 @@ function getFilteredPapers() {
     const matchesCitations = paper.citations >= state.minCitations;
     const matchesSource = !state.cleanSources || !paper.isNoisy;
     const matchesEvidence = !state.strictEvidence || strongEvidence.has(paper.evidenceType);
-    return matchesQuery && matchesCategory && matchesYear && matchesCitations && matchesSource && matchesEvidence;
+    const matchesEvidenceType = state.evidenceTypeFilter === "all" || paper.evidenceType === state.evidenceTypeFilter;
+    return matchesQuery && matchesCategory && matchesYear && matchesCitations && matchesSource && matchesEvidence && matchesEvidenceType;
   });
 
   return filtered.sort((a, b) => {
@@ -1527,6 +1563,7 @@ function downloadFile(filename, content, type) {
 
 async function boot() {
   setupEvents();
+  updateCurationSummary();
   loadDefaultLibrary();
   await searchScientific({
     fallbackTopic: DEFAULT_LIBRARY_TOPIC,
