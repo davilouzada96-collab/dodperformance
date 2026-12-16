@@ -18,7 +18,7 @@ import { researchCards } from "../scientific-library-data.js";
 import { evaluateClinicalInput, normalizeClinicalSearchTopic } from "../clinico/clinical-flow.js";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const appFiles = ["app.js", "clinico/app.js", "dodperoformance.main/clinico/app.js"];
+const appFiles = ["app.js", "app-scientific-sections-20260730.js", "clinico/app.js", "dodperoformance.main/clinico/app.js"];
 
 assert.equal(new Set(clinicalTopics.map((topic) => topic.id)).size, clinicalTopics.length, "ClinicalTopic.id duplicado");
 clinicalTopics.forEach((topic) => {
@@ -143,6 +143,7 @@ if (process.argv.includes("--public")) {
   const requiredPublicFiles = [
     "public/index.html",
     "public/app.js",
+    "public/app-scientific-sections-20260730.js",
     "public/styles.css",
     "public/favicon.svg",
     "public/_headers",
@@ -156,7 +157,7 @@ if (process.argv.includes("--public")) {
   ];
   requiredPublicFiles.forEach((file) => assert.ok(existsSync(resolve(root, file)), `arquivo público ausente: ${file}`));
 
-  ["public/app.js", "public/clinico/app.js", "public/dodperoformance.main/ECG/workbench.js"]
+  ["public/app.js", "public/app-scientific-sections-20260730.js", "public/clinico/app.js", "public/dodperoformance.main/ECG/workbench.js"]
     .map((file) => resolve(root, file))
     .forEach(verifyRelativeImports);
 

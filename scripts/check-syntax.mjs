@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const entries = [
   "app.js",
+  "app-scientific-sections-20260730.js",
   "clinical-taxonomy.js",
   "paper-contract.js",
   "scientific-library-data.js",

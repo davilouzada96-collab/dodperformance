@@ -18,28 +18,59 @@
           </span>
         </a>
         <nav class="site-nav" aria-label="Navegação principal">
-          <a class="is-active" href="#cards">Cards</a>
+          <a class="is-active" href="#cards">Evidências</a>
           <a href="./clinico/">Área acadêmica</a>
-          <a class="nav-button" href="./dodperoformance.main/ECG/">ECG</a>
+          <a href="#methodology">Metodologia</a>
+          <a class="nav-button ecg-nav" href="./dodperoformance.main/ECG/"><span aria-hidden="true"></span>Módulo ECG</a>
         </nav>
       </div>
     </header>
 
     <main class="app-shell">
       <section class="hero">
-        <p class="eyebrow">CARDS</p>
+        <p class="eyebrow">BASE CURADA · PUBMED + MESH · PT-BR</p>
+        <p class="hero-trace">Atualização contínua · fontes rastreáveis por PMID/DOI</p>
         <h1>Biblioteca científica DOD</h1>
-        <p class="hero-copy">Pesquisa PubMed + MeSH atualizada · leitura guiada em PT-BR</p>
+        <p class="hero-copy">Evidências em neurofisiologia, fisiologia, esporte e homeostase traduzidas em leitura guiada estruturada — do desenho experimental à aplicação prática, com acesso direto à fonte original.</p>
+      </section>
+
+      <section class="curation-proof" aria-label="Acervo curado e rastreável">
+        <div class="curation-proof-head">
+          <span>Acervo curado</span>
+          <strong><span data-curation-total>24</span> referências rastreáveis</strong>
+        </div>
+        <div class="curation-methods" aria-label="Métodos de curadoria">
+          <div><strong>PubMed</strong><span>Fonte primária</span></div>
+          <div><strong>MeSH</strong><span>Indexação</span></div>
+          <div><strong>PICO</strong><span>Síntese guiada</span></div>
+        </div>
+        <div class="axis-counts" aria-label="Referências por eixo">
+          <span class="axis-count-label">Referências por eixo</span>
+          <button type="button" data-library-category="neuro">Neuro <b data-curation-category="neuro">5</b></button>
+          <button type="button" data-library-category="physio">Physio <b data-curation-category="physio">9</b></button>
+          <button type="button" data-library-category="sport">Sport <b data-curation-category="sport">4</b></button>
+          <button type="button" data-library-category="health">Homeostase <b data-curation-category="health">6</b></button>
+        </div>
       </section>
 
       <section class="search-panel" aria-label="Busca científica">
         <form class="research-form" id="researchForm">
           <label class="field field-wide">
-            <span>Tema científico</span>
+            <span>Pesquisar evidência por tema, descritor MeSH, protocolo ou PMID</span>
+            <select id="evidenceTypeFilter" aria-label="Filtrar por desenho de estudo">
+              <option value="all">Todos os desenhos de estudo</option>
+              <option value="meta-analysis">Meta-análise</option>
+              <option value="systematic-review">Revisão sistemática</option>
+              <option value="trial">Ensaio clínico</option>
+              <option value="guideline">Diretriz</option>
+            </select>
+          </label>
+          <label class="field field-wide">
+            <span class="visually-hidden">Tema científico</span>
             <input
               id="topicInput"
               type="search"
-              placeholder="Buscar por tema, protocolo ou referência"
+              placeholder="Ex.: VFC e recuperação autonômica, fadiga central, termorregulação"
               autocomplete="off"
             />
           </label>
@@ -47,7 +78,7 @@
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="m21 21-4.3-4.3M10.8 18a7.2 7.2 0 1 1 0-14.4 7.2 7.2 0 0 1 0 14.4Z" />
             </svg>
-            Buscar
+            Buscar evidências
           </button>
         </form>
 
@@ -59,7 +90,105 @@
           <button class="filter-chip" type="button" data-library-category="health">Homeostase</button>
         </div>
 
+        <div class="quick-searches" aria-label="Buscas rápidas">
+          <span>Testar busca:</span>
+          <button type="button" data-search-term="heart rate variability recovery">VFC autonômica</button>
+          <button type="button" data-search-term="central fatigue exercise">Fadiga central</button>
+          <button type="button" data-search-term="heat acclimation athletic performance">Aclimatação térmica</button>
+        </div>
+
         <p class="run-status" id="runStatus">Preparando biblioteca científica...</p>
+      </section>
+
+      <section class="featured-evidence" aria-labelledby="featuredTitle">
+        <header class="featured-heading">
+          <h2 id="featuredTitle">Sínteses em destaque — anatomia da leitura guiada</h2>
+          <p>Exemplos baseados em registros PubMed para mostrar o formato antes da primeira busca.</p>
+        </header>
+
+        <article class="featured-card">
+          <div class="featured-card-top">
+            <a class="featured-pmid" href="https://pubmed.ncbi.nlm.nih.gov/37754676/" target="_blank" rel="noopener noreferrer">PMID 37754676 ↗</a>
+            <span class="study-badge">Revisão sistemática · Meta-análise</span>
+          </div>
+          <p class="featured-meta">Clinical Physiology and Functional Imaging · 2024</p>
+          <h3>Influência das estratégias de recuperação pós-exercício sobre a variabilidade da frequência cardíaca</h3>
+          <p class="featured-summary">Síntese de 24 estudos; 17 entraram na meta-análise. O efeito sobre RMSSD variou conforme a técnica de recuperação e o tipo de exercício.</p>
+          <div class="mesh-tags" aria-label="Descritores MeSH">
+            <button type="button" data-search-term="Heart Rate physiology">MeSH: Heart Rate</button>
+            <button type="button" data-search-term="Parasympathetic Nervous System physiology">MeSH: Parasympathetic Nervous System</button>
+            <button type="button" data-search-term="Exercise physiology">MeSH: Exercise</button>
+          </div>
+          <details class="guided-reading" open>
+            <summary>Expandir leitura guiada</summary>
+            <div class="guided-reading-content">
+              <p><strong>Método &amp; Amostra:</strong> revisão sistemática de ensaios randomizados; 24 estudos incluídos na revisão e 17 na meta-análise.</p>
+              <p><strong>Achado principal:</strong> o efeito combinado sobre RMSSD foi pequeno a moderado e dependeu da técnica e da modalidade de exercício.</p>
+              <p class="dod-application"><strong>Aplicação DOD:</strong> ajuda a contextualizar medidas de recuperação autonômica; a leitura não define uma técnica de recuperação para cada pessoa.</p>
+            </div>
+          </details>
+          <footer class="featured-card-footer"><span>Leitura guiada · Método → Achado → Contexto DOD</span><a href="https://pubmed.ncbi.nlm.nih.gov/37754676/" target="_blank" rel="noopener noreferrer">Abrir no PubMed ↗</a></footer>
+        </article>
+
+        <article class="featured-card">
+          <div class="featured-card-top">
+            <a class="featured-pmid" href="https://pubmed.ncbi.nlm.nih.gov/39821813/" target="_blank" rel="noopener noreferrer">PMID 39821813 ↗</a>
+            <span class="study-badge">Revisão sistemática · Meta-análise</span>
+          </div>
+          <p class="featured-meta">Clinical Autonomic Research · 2025</p>
+          <h3>Recuperação da variabilidade da frequência cardíaca após exercício intervalado de alta intensidade</h3>
+          <p class="featured-summary">A revisão reuniu 16 estudos; nove compuseram a meta-análise. A recuperação de alguns índices foi mais lenta nos primeiros dez minutos após o HIIT, sem diferença após uma hora.</p>
+          <div class="mesh-tags" aria-label="Descritores MeSH">
+            <button type="button" data-search-term="Heart Rate physiology">MeSH: Heart Rate</button>
+            <button type="button" data-search-term="High-Intensity Interval Training methods">MeSH: High-Intensity Interval Training</button>
+            <button type="button" data-search-term="Autonomic Nervous System physiology">MeSH: Autonomic Nervous System</button>
+          </div>
+          <details class="guided-reading">
+            <summary>Expandir leitura guiada</summary>
+            <div class="guided-reading-content">
+              <p><strong>Método &amp; Amostra:</strong> revisão sistemática com meta-análise de ensaios que compararam HIIT e exercício contínuo moderado.</p>
+              <p><strong>Achado principal:</strong> a diferença nos índices HF e LF apareceu na janela inicial de recuperação; os autores relatam retorno ao basal após uma hora. Dez estudos apresentaram alguma preocupação com viés e seis foram classificados com alto risco.</p>
+              <p class="dod-application"><strong>Aplicação DOD:</strong> mostra por que o momento da medição importa ao interpretar HRV depois do treino; não valida um limiar individual.</p>
+            </div>
+          </details>
+          <footer class="featured-card-footer"><span>Leitura guiada · Método → Achado → Contexto DOD</span><a href="https://pubmed.ncbi.nlm.nih.gov/39821813/" target="_blank" rel="noopener noreferrer">Abrir no PubMed ↗</a></footer>
+        </article>
+
+        <article class="featured-card">
+          <div class="featured-card-top">
+            <a class="featured-pmid" href="https://pubmed.ncbi.nlm.nih.gov/31191102/" target="_blank" rel="noopener noreferrer">PMID 31191102 ↗</a>
+            <span class="study-badge">Revisão sistemática · Meta-análise</span>
+          </div>
+          <p class="featured-meta">Journal of Sports Science &amp; Medicine · 2019</p>
+          <h3>Respostas fisiológicas à aclimatação ao calor</h3>
+          <p class="featured-summary">Meta-análise de 11 ensaios randomizados, com 215 participantes. O resultado agregado favoreceu o desempenho em contrarrelógio; vários marcadores fisiológicos não mostraram diferença significativa.</p>
+          <div class="mesh-tags" aria-label="Descritores MeSH">
+            <button type="button" data-search-term="Acclimatization physiology">MeSH: Acclimatization</button>
+            <button type="button" data-search-term="Athletic Performance physiology">MeSH: Athletic Performance</button>
+            <button type="button" data-search-term="Plasma Volume">MeSH: Plasma Volume</button>
+          </div>
+          <details class="guided-reading">
+            <summary>Expandir leitura guiada</summary>
+            <div class="guided-reading-content">
+              <p><strong>Método &amp; Amostra:</strong> revisão sistemática e meta-análise de ensaios randomizados; 11 estudos e 215 participantes.</p>
+              <p><strong>Achado principal:</strong> houve efeito agregado favorável no desempenho em contrarrelógio; VO₂máx, volume plasmático e outros marcadores não diferiram significativamente entre grupos.</p>
+              <p class="dod-application"><strong>Aplicação DOD:</strong> ajuda a separar resultado de desempenho e resposta fisiológica; o artigo não fornece um protocolo individual de aclimatação.</p>
+            </div>
+          </details>
+          <footer class="featured-card-footer"><span>Leitura guiada · Método → Achado → Contexto DOD</span><a href="https://pubmed.ncbi.nlm.nih.gov/31191102/" target="_blank" rel="noopener noreferrer">Abrir no PubMed ↗</a></footer>
+        </article>
+      </section>
+
+      <section class="methodology" id="methodology" aria-labelledby="methodologyTitle">
+        <header class="methodology-heading">
+          <h2 id="methodologyTitle">Como um artigo vira leitura guiada na DOD</h2>
+          <span>Pipeline de curadoria científica</span>
+        </header>
+        <div class="methodology-steps">
+          <article><span>01 · RASTREIO</span><h3>Indexação PubMed + MeSH</h3><p>Cada registro mantém o PMID/DOI e descritores padronizados para localizar a fonte original.</p></article>
+          <article><span>02 · DECOMPOSIÇÃO</span><h3>Leitura guiada em PT-BR</h3><p>Separação entre pergunta, desenho e amostra, achado principal e limitações.</p></article>
+          <article><span>03 · INTEGRAÇÃO</span><h3>Conexão com prática e ECG</h3><p>Contexto DOD e relação com desempenho, área acadêmica e Módulo ECG — sem substituir decisão profissional.</p></article>
+        </div>
       </section>
 
       <section class="library-sections" id="cards" aria-live="polite"></section>
